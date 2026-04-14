@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.01</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>🌍 TOEIC Part 6 練習問題 No.01</h1>
+<p class="subtitle">テーマ：エネルギートランジション・多様性推進　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/4O0-booC_kY" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>Mitsui & Co. — Energy Transition & Corporate Strategy Interview</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>グローバルな総合商社の幹部が、再生可能エネルギーへの移行戦略、LNGの役割、ポートフォリオの多様化、そして職場における多様性推進について語っています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">A major trading company has been actively <span class="blank" id="bl-0">1</span> its presence in the renewable energy sector, launching ventures in offshore wind, e-methanol, and sustainable aviation fuel. The firm <span class="svoo">considers LNG a vital transition fuel</span> — essential for lowering carbon intensity before moving fully to renewables. To manage risk, executives want to keep the asset portfolio well <span class="blank" id="bl-1">2</span> across regions and technologies. The company's strategy <span class="svoo">offers investors a clear picture</span> of its low-carbon commitment. On diversity, leaders <span class="svoc">find inclusion <span class="blank" id="bl-2">3</span></span> than diversity alone, stressing that creating environments where employees can <span class="blank" id="bl-3">4</span> is the ultimate goal. Recent data <span class="svoc"><span class="blank" id="bl-4">5</span> the company's female manager ratio higher</span> than the national average.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>ある大手総合商社は、洋上風力・eメタノール・SAFなど再生可能エネルギー分野への進出を積極的に<span class="blank" style="font-size:13px">1</span>してきた。同社は<span class="t-svoo">LNGを重要な移行期燃料とみなしている（第4文型 SVOO：considers＋O＋C）</span>——再エネへの完全移行前の炭素削減に不可欠なものとして。リスク管理のため、資産ポートフォリオを地域・技術にわたってうまく<span class="blank" style="font-size:13px">2</span>したい考えだ。同社の戦略は<span class="t-svoo">投資家たちに低炭素へのコミットの明確な全体像を提供する（第4文型 SVOO：offers＋O1＋O2）</span>。多様性については、リーダーたちは<span class="t-svoc">インクルージョンを多様性単独よりも<span class="blank" style="font-size:13px">3</span>と評価しており（第5文型 SVOC：find＋O＋C）</span>、社員が<span class="blank" style="font-size:13px">4</span>できる環境づくりが最終目標だと強調する。最近のデータは<span class="t-svoc">同社の女性管理職比率が全国平均より高いことを示している（第5文型 SVOC：shows＋O＋C）</span>。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>transition fuel</b>：移行期燃料</div><div class="vocab-item"><b>carbon intensity</b>：炭素集約度</div><div class="vocab-item"><b>portfolio</b>：資産・事業の組み合わせ</div><div class="vocab-item"><b>commitment</b>：コミットメント・取り組み</div><div class="vocab-item"><b>inclusion</b>：インクルージョン・包摂</div><div class="vocab-item"><b>deliberate</b>：意図的な・計画的な</div><div class="vocab-item"><b>sustainable aviation fuel</b>：持続可能な航空燃料(SAF)</div><div class="vocab-item"><b>venture</b>：新規事業・ベンチャー</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...has been actively _______ its presence in the renewable energy sector...</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. reducing</button><button class="opt" onclick="pick(0,'B')">B. expanding</button><button class="opt" onclick="pick(0,'C')">C. ignoring</button><button class="opt" onclick="pick(0,'D')">D. reporting</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...executives want to keep the asset portfolio well _______ across regions and technologies.</div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. concentrated</button><button class="opt" onclick="pick(1,'B')">B. liquidated</button><button class="opt" onclick="pick(1,'C')">C. diversified</button><button class="opt" onclick="pick(1,'D')">D. simplified</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">Leaders <u>find</u> inclusion _______ than diversity alone.<br><small style="color:#888780">※ find + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. less important</button><button class="opt" onclick="pick(2,'B')">B. more critical</button><button class="opt" onclick="pick(2,'C')">C. quite similar</button><button class="opt" onclick="pick(2,'D')">D. very separate</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...creating environments where employees can _______ is the ultimate goal.</div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. struggle</button><button class="opt" onclick="pick(3,'B')">B. resign</button><button class="opt" onclick="pick(3,'C')">C. thrive</button><button class="opt" onclick="pick(3,'D')">D. retire</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bg">文型 SVOC</span></div>
+  <div class="q-stem">Recent data _______ the company's female manager ratio higher than the national average.<br><small style="color:#888780">※ S + V + O + C（第5文型）の動詞(V)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. discusses</button><button class="opt" onclick="pick(4,'B')">B. shows</button><button class="opt" onclick="pick(4,'C')">C. mentions</button><button class="opt" onclick="pick(4,'D')">D. explains</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">According to the passage, how does the company view LNG in its energy strategy?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. LNG will be phased out immediately in favor of offshore wind.</button><button class="opt" onclick="pick(5,'B')">B. LNG is regarded as a bridge fuel for the transition to renewables.</button><button class="opt" onclick="pick(5,'C')">C. LNG is considered a permanent long-term energy solution.</button><button class="opt" onclick="pick(5,'D')">D. LNG investment has been suspended due to high carbon emissions.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">What is the company's ultimate goal regarding diversity?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. To achieve a 50% female ratio across all management levels.</button><button class="opt" onclick="pick(6,'B')">B. To match the national average for female managers.</button><button class="opt" onclick="pick(6,'C')">C. To go beyond diversity and build environments where employees can thrive.</button><button class="opt" onclick="pick(6,'D')">D. To replace diversity programs with merit-based hiring only.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">Which BEST describes the company's energy portfolio strategy?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. Concentrate all resources on a single renewable technology.</button><button class="opt" onclick="pick(7,'B')">B. Diversify across regions and technologies while transitioning to low-carbon energy.</button><button class="opt" onclick="pick(7,'C')">C. Sell off all fossil fuel assets as quickly as possible.</button><button class="opt" onclick="pick(7,'D')">D. Focus exclusively on the domestic Japanese energy market.</button></div>
+</div>
+<script>
+const answers=[{"correct": "B", "blank": 0, "word": "expanding", "meaning": "拡大する", "exp": "「expand one's presence（プレゼンスを拡大する）」はビジネス英語の定番表現。reducing（縮小）は逆。", "pattern": null}, {"correct": "C", "blank": 1, "word": "diversified", "meaning": "多様化された・分散した", "exp": "「keep a portfolio diversified（ポートフォリオを分散）」はリスク管理の定番語。concentrated（集中）は逆。", "pattern": null}, {"correct": "B", "blank": 2, "word": "more critical", "meaning": "より重要な", "exp": "第5文型 find＋O＋C の補語。inclusionを「多様性単独より重要」と評価する文脈。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 3, "word": "thrive", "meaning": "活躍する・成長する", "exp": "「thrive（活躍する）」。struggle（苦しむ）・resign（辞める）は逆。", "pattern": null}, {"correct": "B", "blank": 4, "word": "shows", "meaning": "示す・（状態を）表す", "exp": "第5文型 show＋O＋C。「データがOをCという状態だと示す」。discusses・mentions・explains はこの文型不可。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「considers LNG a vital transition fuel」という第5文型がそのまま根拠。LNGは「橋渡し燃料」として位置づけられています。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「find inclusion more critical」「environments where employees can thrive」が根拠。多様性の先にあるインクルージョンが最終目標。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「keep the asset portfolio diversified across regions and technologies」が直接の根拠。分散＋低炭素移行が戦略の核心。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>

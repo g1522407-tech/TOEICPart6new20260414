@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.07</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>👟 TOEIC Part 6 練習問題 No.07</h1>
+<p class="subtitle">テーマ：グローバル展開・DTC戦略・関税リスク管理　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/NmKWmlkr4Zg" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>ASICS President & COO — Record Earnings & Global Growth Strategy</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>ASICSのCOOが過去最高決算、米国関税への対応、グローバル成長戦略について語っています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">A Japanese sportswear company recently reported record earnings, achieving its financial targets one year <span class="blank" id="bl-0">1</span> of schedule, and the stock market <span class="svoc">found the results <span class="blank" id="bl-1">2</span></span>. Despite higher US tariffs on products made in Southeast Asia, the company decided to <span class="blank" id="bl-2">3</span> the increased costs rather than raising prices, to protect wholesale partnerships. The company <span class="svoo">gives athletes cutting-edge footwear technology</span> developed through its Institute of Sport Science. With 80% of revenue from outside Japan, the company <span class="svoc">considers global expansion <span class="blank" id="bl-3">4</span></span> for future growth, targeting India, Southeast Asia, and the Middle East. The DTC strategy <span class="svoo">offers consumers direct touchpoints</span> to build stronger brand <span class="blank" id="bl-4">5</span>.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>ある日本のスポーツウェア企業が最近、過去最高益を報告した。計画より1年<span class="blank" style="font-size:13px">1</span>で達成され、株式市場は<span class="t-svoc">その結果を<span class="blank" style="font-size:13px">2</span>なものと評価した（第5文型 SVOC：find＋O＋C）</span>。東南アジア製品への米国関税引き上げにもかかわらず、卸売パートナーシップを守るために、増加したコストを<span class="blank" style="font-size:13px">3</span>することを決めた。同社は<span class="t-svoo">スポーツ科学研究所で開発した最先端のフットウェア技術を選手たちに提供している（第4文型 SVOO：give＋O1＋O2）</span>。売上の80%が国外からのため、同社は<span class="t-svoc">グローバル展開を将来の成長に<span class="blank" style="font-size:13px">4</span>なものと考えており（第5文型 SVOC：considers＋O＋C）</span>、インド・東南アジア・中東をターゲットにしている。DTC戦略は<span class="t-svoo">消費者に直接的なタッチポイントを提供する（第4文型 SVOO：offer＋O1＋O2）</span>ことで強固なブランド<span class="blank" style="font-size:13px">5</span>を構築する。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>operating income</b>：営業利益</div><div class="vocab-item"><b>tariff</b>：関税</div><div class="vocab-item"><b>wholesaler</b>：卸売業者</div><div class="vocab-item"><b>DTC (direct-to-consumer)</b>：消費者直販モデル</div><div class="vocab-item"><b>craftsmanship</b>：職人技</div><div class="vocab-item"><b>market capitalization</b>：時価総額</div><div class="vocab-item"><b>guidance</b>：業績予想・ガイダンス</div><div class="vocab-item"><b>ahead of schedule</b>：予定より前倒しで</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...achieving its financial targets one year _______ of schedule...</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. behind</button><button class="opt" onclick="pick(0,'B')">B. ahead</button><button class="opt" onclick="pick(0,'C')">C. outside</button><button class="opt" onclick="pick(0,'D')">D. short</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">...the stock market <u>found</u> the results _______.<br><small style="color:#888780">※ find + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. disappointing</button><button class="opt" onclick="pick(1,'B')">B. confusing</button><button class="opt" onclick="pick(1,'C')">C. impressive</button><button class="opt" onclick="pick(1,'D')">D. irrelevant</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...the company decided to _______ the increased costs rather than raising prices...</div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. ignore</button><button class="opt" onclick="pick(2,'B')">B. transfer</button><button class="opt" onclick="pick(2,'C')">C. absorb</button><button class="opt" onclick="pick(2,'D')">D. eliminate</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">...the company <u>considers</u> global expansion _______ for future growth.<br><small style="color:#888780">※ consider + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. unnecessary</button><button class="opt" onclick="pick(3,'B')">B. risky</button><button class="opt" onclick="pick(3,'C')">C. essential</button><button class="opt" onclick="pick(3,'D')">D. temporary</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bg">文型 SVOO</span></div>
+  <div class="q-stem">The DTC strategy <u>offers</u> consumers _______ to build stronger brand loyalty.<br><small style="color:#888780">※ offer + O1(人) + O2（第4文型）のO2を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. a penalty</button><button class="opt" onclick="pick(4,'B')">B. direct touchpoints</button><button class="opt" onclick="pick(4,'C')">C. a restriction</button><button class="opt" onclick="pick(4,'D')">D. an obligation</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why did the company choose not to raise prices despite higher tariffs?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. Government regulations prohibited price increases.</button><button class="opt" onclick="pick(5,'B')">B. Competitors had already lowered their prices significantly.</button><button class="opt" onclick="pick(5,'C')">C. Maintaining relationships with wholesale partners was considered more important.</button><button class="opt" onclick="pick(5,'D')">D. The company expected tariffs to be removed within a few months.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">Which BEST describes the company's digital strategy?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. Replacing all wholesale channels with online-only sales.</button><button class="opt" onclick="pick(6,'B')">B. Investing in DTC channels and apps to better understand customer behavior.</button><button class="opt" onclick="pick(6,'C')">C. Partnering with social media platforms to advertise exclusively online.</button><button class="opt" onclick="pick(6,'D')">D. Reducing investment in physical retail stores to cut operating costs.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">What growth rate does the executive project for the company going forward?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. 5 to 10% annual growth in sales.</button><button class="opt" onclick="pick(7,'B')">B. 30% annual growth driven entirely by the US market.</button><button class="opt" onclick="pick(7,'C')">C. 15 to 20% annual growth in sales.</button><button class="opt" onclick="pick(7,'D')">D. 50% annual growth focused on Asian emerging markets only.</button></div>
+</div>
+<script>
+const answers=[{"correct": "B", "blank": 0, "word": "ahead", "meaning": "前倒しで・先んじて", "exp": "「one year ahead of schedule（計画より1年前倒し）」は業績の良さを示す定番表現。behind（遅れて）は逆。", "pattern": null}, {"correct": "C", "blank": 1, "word": "impressive", "meaning": "印象的な・素晴らしい", "exp": "第5文型 find＋O＋C。株式市場が決算を「印象的」と評価した（株価18%上昇）。disappointing（失望的）は逆。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 2, "word": "absorb", "meaning": "（コストを）吸収する", "exp": "「absorb costs（コストを吸収する）」はビジネス英語の定番。卸売パートナーとの関係維持を優先した判断。", "pattern": null}, {"correct": "C", "blank": 3, "word": "essential", "meaning": "不可欠な・必須の", "exp": "第5文型 consider＋O＋C。売上80%が海外のため、グローバル展開を「不可欠」と評価。unnecessary（不要）は逆。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "B", "blank": 4, "word": "direct touchpoints", "meaning": "直接的な接点・タッチポイント", "exp": "第4文型 offer＋O1(consumers)＋O2(direct touchpoints)。DTCが消費者との直接接点を生み出す。", "pattern": "<strong>🔑 第4文型（SVOO）パターンノート</strong>\ngive / offer / show / send / teach / grant / award + O1(人) + O2(物・情報)<br>\n例：<code>The report gave investors a clear picture.</code>（第4文型）<br>\n⚠️ explain / describe / introduce は第4文型不可！<br>\n例：<code>He explained investors the plan.</code> ❌ → <code>He explained the plan to investors.</code> ✅"}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「working strategically with wholesalers — especially running specialty stores」が根拠。価格維持よりパートナー関係を優先。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「DTC — running apps, race registration — to understand the consumer more deeply」が根拠。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「15 to 20% growth in sales going forward」と明言。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>

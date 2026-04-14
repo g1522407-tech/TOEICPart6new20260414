@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.02</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>🌐 TOEIC Part 6 練習問題 No.02</h1>
+<p class="subtitle">テーマ：自由主義的国際秩序・日米同盟・民主主義　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/r2zynCapeSA" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>Kono Taro — Georgetown University Commencement Speech</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>元日本外務大臣がジョージタウン大学の卒業式でスピーチを行い、自由・法の支配・民主主義の重要性、そして国際秩序の変化について語っています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">Since the end of World War II, the United States has <span class="svoo">given its allies a security guarantee</span>, enabling nations to minimize defense spending and invest in economic growth. However, states that do not <span class="blank" id="bl-0">1</span> the values of freedom and democracy are attempting to change the <span class="blank" id="bl-1">2</span> quo by force and coercion. The global balance of power is shifting quickly. The speaker <span class="svoc">considers the US-Japan alliance <span class="blank" id="bl-2">3</span></span> — a cornerstone of peace and prosperity in the Indo-Pacific. No single country can <span class="blank" id="bl-3">4</span> the burden of maintaining global order alone. International rules <span class="svoo">grant smaller nations a voice</span> in global affairs, making the rules-based system worth <span class="blank" id="bl-4">5</span>.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>第二次世界大戦終結以来、米国は<span class="t-svoo">同盟国たちに安全保障の保証を与えてきた（第4文型 SVOO：give＋O1＋O2）</span>。しかし、自由と民主主義の価値観を<span class="blank" style="font-size:13px">1</span>しない国家が、武力と威圧によって現<span class="blank" style="font-size:13px">2</span>を変えようとしている。世界のパワーバランスは急速に変化している。スピーカーは<span class="t-svoc">日米同盟を太平洋の平和と繁栄の礎として<span class="blank" style="font-size:13px">3</span>だと考えている（第5文型 SVOC：considers＋O＋C）</span>。単一の国家がひとりで国際秩序維持の<span class="blank" style="font-size:13px">4</span>を担うことはできない。国際規則は<span class="t-svoo">小国たちに国際問題における発言権を与える（第4文型 SVOO：grant＋O1＋O2）</span>。これがルールに基づくシステムを<span class="blank" style="font-size:13px">5</span>に値するものにしている。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>status quo</b>：現状</div><div class="vocab-item"><b>coercion</b>：強制・威圧</div><div class="vocab-item"><b>liberal international order</b>：自由主義的国際秩序</div><div class="vocab-item"><b>cornerstone</b>：礎・基盤</div><div class="vocab-item"><b>burden</b>：負担</div><div class="vocab-item"><b>alliance</b>：同盟</div><div class="vocab-item"><b>prosperity</b>：繁栄</div><div class="vocab-item"><b>uphold</b>：支持する・守る</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...states that do not _______ the values of freedom and democracy...</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. ignore</button><button class="opt" onclick="pick(0,'B')">B. export</button><button class="opt" onclick="pick(0,'C')">C. share</button><button class="opt" onclick="pick(0,'D')">D. debate</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...attempting to change the _______ quo by force and coercion.</div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. political</button><button class="opt" onclick="pick(1,'B')">B. financial</button><button class="opt" onclick="pick(1,'C')">C. social</button><button class="opt" onclick="pick(1,'D')">D. status</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">The speaker <u>considers</u> the US-Japan alliance _______.<br><small style="color:#888780">※ consider + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. temporary</button><button class="opt" onclick="pick(2,'B')">B. outdated</button><button class="opt" onclick="pick(2,'C')">C. indispensable</button><button class="opt" onclick="pick(2,'D')">D. optional</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">No single country can _______ the burden of maintaining global order alone.</div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. ignore</button><button class="opt" onclick="pick(3,'B')">B. create</button><button class="opt" onclick="pick(3,'C')">C. bear</button><button class="opt" onclick="pick(3,'D')">D. avoid</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bg">文型 SVOO</span></div>
+  <div class="q-stem">International rules <u>grant</u> smaller nations _______ in global affairs.<br><small style="color:#888780">※ grant + O1(人) + O2(物)（第4文型）のO2を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. a voice</button><button class="opt" onclick="pick(4,'B')">B. an obligation</button><button class="opt" onclick="pick(4,'C')">C. a penalty</button><button class="opt" onclick="pick(4,'D')">D. an expense</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">What enabled many nations to reduce defense spending after World War II?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. A global treaty banning military conflict.</button><button class="opt" onclick="pick(5,'B')">B. The US-led security guarantee that supported allied nations.</button><button class="opt" onclick="pick(5,'C')">C. Economic aid provided directly by the United Nations.</button><button class="opt" onclick="pick(5,'D')">D. The rapid growth of international trade organizations.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">What is the main threat to the international order described in the passage?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. Climate change and environmental degradation.</button><button class="opt" onclick="pick(6,'B')">B. Economic inequality between developed and developing nations.</button><button class="opt" onclick="pick(6,'C')">C. States using force and coercion to change the status quo.</button><button class="opt" onclick="pick(6,'D')">D. The withdrawal of multinational corporations from emerging markets.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why does the speaker argue that a rules-based system is worth preserving?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. It allows one powerful nation to dominate global affairs.</button><button class="opt" onclick="pick(7,'B')">B. It enables nations to ignore international obligations freely.</button><button class="opt" onclick="pick(7,'C')">C. It gives smaller nations a voice and protects freedom for all.</button><button class="opt" onclick="pick(7,'D')">D. It prevents economic competition between allied nations.</button></div>
+</div>
+<script>
+const answers=[{"correct": "C", "blank": 0, "word": "share", "meaning": "共有する", "exp": "「share values（価値観を共有する）」は外交・政治の定番表現。", "pattern": null}, {"correct": "D", "blank": 1, "word": "status", "meaning": "状態・地位", "exp": "「status quo（現状）」はラテン語由来の頻出熟語。political/financial/socialは入らない。", "pattern": null}, {"correct": "C", "blank": 2, "word": "indispensable", "meaning": "不可欠な・欠かせない", "exp": "第5文型 consider＋O＋C。日米同盟を「不可欠なもの」と評価する文脈。temporary（一時的）は逆。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 3, "word": "bear", "meaning": "（負担を）担う・耐える", "exp": "「bear the burden（負担を担う）」は頻出熟語。avoid（避ける）は文意に合わない。", "pattern": null}, {"correct": "A", "blank": 4, "word": "a voice", "meaning": "発言権・声", "exp": "第4文型 grant＋O1(人)＋O2(物)。「smaller nations」に「a voice（発言権）」を与えるという構造。", "pattern": "<strong>🔑 第4文型（SVOO）パターンノート</strong>\ngive / offer / show / send / teach / grant / award + O1(人) + O2(物・情報)<br>\n例：<code>The report gave investors a clear picture.</code>（第4文型）<br>\n⚠️ explain / describe / introduce は第4文型不可！<br>\n例：<code>He explained investors the plan.</code> ❌ → <code>He explained the plan to investors.</code> ✅"}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「given its allies a security guarantee」が根拠。米国主導の安全保障体制により多くの国が防衛費を最小化できた。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「force and coercion to change the status quo」が根拠。ルールに基づく秩序を武力で変えようとする国家が最大の脅威。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「grant smaller nations a voice」が根拠。ルールに基づくシステムが小国に発言権を与え、自由を守るという論旨。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>

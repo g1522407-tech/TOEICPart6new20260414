@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.03</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>🎮 TOEIC Part 6 練習問題 No.03</h1>
+<p class="subtitle">テーマ：ゲーム機サイクル・IP展開・市場戦略　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/KCJFR7kCCNg" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>Nintendo Analyst — Downgrade, Zelda & Mario Movie Impact</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>証券アナリストがゲーム会社の業績見通しについてインタビューに答えています。ゲーム機のダウンサイクル、映画によるIP拡大効果、そして市場戦略について語っています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">A securities analyst recently <span class="blank" id="bl-0">1</span> a major video game company from "buy" to "neutral," citing a hardware down cycle progressing faster than expected. The company <span class="svoo">offers users a wide library</span> of existing titles to maintain engagement on its aging platform. A blockbuster animated film has <span class="svoc">proven the franchise <span class="blank" id="bl-1">2</span></span> beyond gaming, contributing roughly 10% of annual operating profit. The analyst <span class="svoc">considers China <span class="blank" id="bl-2">3</span></span> a top priority, noting that the market prefers mobile and PC over consoles and requires extensive localization. Meanwhile, a diversified entertainment company <span class="blank" id="bl-3">4</span> toy, game, and amusement businesses is highlighted as a top pick because it <span class="svoo">gives investors a clear path</span> to <span class="blank" id="bl-4">5</span> IP-driven growth.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>ある証券アナリストは最近、あるゲーム大手を「買い」から「中立」に<span class="blank" style="font-size:13px">1</span>した。ハードウェアのダウンサイクルが予想より速く進んでいることが理由だ。同社は既存タイトルの豊富なライブラリを通じて、老朽化したプラットフォームでのエンゲージメントを維持しようとしている。大ヒットアニメ映画は<span class="t-svoc">フランチャイズがゲームを超えた価値を持つことを証明した（第5文型 SVOC：proven＋O＋C）</span>。アナリストは<span class="t-svoc">中国を最優先事項ではないと考えている（第5文型 SVOC：considers＋O＋C）</span>。同市場はコンソールよりモバイル・PCを好み、大規模なローカライゼーションが必要なためだ。一方、玩具・ゲーム・アミューズメント事業を統合した多角化エンタメ企業は、<span class="t-svoo">投資家たちにIPドリブン成長への明確な道筋を与えてくれる（第4文型 SVOO：give＋O1＋O2）</span>として最有力銘柄に挙げられている。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>down cycle</b>：下降局面・ダウンサイクル</div><div class="vocab-item"><b>downgrade</b>：格下げする（投資評価）</div><div class="vocab-item"><b>engagement</b>：エンゲージメント・利用継続</div><div class="vocab-item"><b>franchise</b>：フランチャイズ・IP</div><div class="vocab-item"><b>operating profit</b>：営業利益</div><div class="vocab-item"><b>localization</b>：地域化・ローカライゼーション</div><div class="vocab-item"><b>diversified</b>：多角化された</div><div class="vocab-item"><b>IP (intellectual property)</b>：知的財産</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">A securities analyst recently _______ a major video game company from 'buy' to 'neutral.'</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. promoted</button><button class="opt" onclick="pick(0,'B')">B. downgraded</button><button class="opt" onclick="pick(0,'C')">C. acquired</button><button class="opt" onclick="pick(0,'D')">D. monitored</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">A blockbuster film has <u>proven</u> the franchise _______ beyond gaming.<br><small style="color:#888780">※ prove + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. irrelevant</button><button class="opt" onclick="pick(1,'B')">B. declining</button><button class="opt" onclick="pick(1,'C')">C. valuable</button><button class="opt" onclick="pick(1,'D')">D. isolated</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">The analyst <u>considers</u> China _______ a top priority for the company.<br><small style="color:#888780">※ consider + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. clearly</button><button class="opt" onclick="pick(2,'B')">B. not</button><button class="opt" onclick="pick(2,'C')">C. always</button><button class="opt" onclick="pick(2,'D')">D. very</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...a diversified entertainment company _______ toy, game, and amusement businesses...</div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. ignoring</button><button class="opt" onclick="pick(3,'B')">B. selling</button><button class="opt" onclick="pick(3,'C')">C. integrating</button><button class="opt" onclick="pick(3,'D')">D. closing</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bg">文型 SVOO</span></div>
+  <div class="q-stem">...it <u>gives</u> investors _______ to IP-driven growth.<br><small style="color:#888780">※ give + O1(人) + O2（第4文型）のO2を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. a warning</button><button class="opt" onclick="pick(4,'B')">B. a clear path</button><button class="opt" onclick="pick(4,'C')">C. a penalty</button><button class="opt" onclick="pick(4,'D')">D. a risk</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why did the analyst downgrade the video game company?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. The company announced plans to exit the console market.</button><button class="opt" onclick="pick(5,'B')">B. A hardware down cycle is advancing faster than previously expected.</button><button class="opt" onclick="pick(5,'C')">C. The animated film performed poorly at the box office.</button><button class="opt" onclick="pick(5,'D')">D. The company lost its streaming platform partnership.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">What is the long-term benefit of the animated film according to the passage?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. It will replace the company's core console business.</button><button class="opt" onclick="pick(6,'B')">B. It reduces the need for future game development.</button><button class="opt" onclick="pick(6,'C')">C. It expands the franchise's global audience and boosts long-term growth potential.</button><button class="opt" onclick="pick(6,'D')">D. It allows the company to enter the streaming video market.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why is the diversified entertainment company highlighted as a top investment pick?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. It focuses exclusively on mobile gaming.</button><button class="opt" onclick="pick(7,'B')">B. It manages toy, game, and amusement as an integrated IP portfolio.</button><button class="opt" onclick="pick(7,'C')">C. It has acquired several overseas competitors at low prices.</button><button class="opt" onclick="pick(7,'D')">D. It is planning to list shares on the US stock exchange.</button></div>
+</div>
+<script>
+const answers=[{"correct": "B", "blank": 0, "word": "downgraded", "meaning": "格下げした", "exp": "「buyからneutralに格下げした」という投資用語の定番表現。promoted（昇格）は逆。", "pattern": null}, {"correct": "C", "blank": 1, "word": "valuable", "meaning": "価値のある", "exp": "第5文型 prove＋O＋C。映画がフランチャイズをゲーム以外でも「価値ある」ものと証明した。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "B", "blank": 2, "word": "not", "meaning": "〜ではない", "exp": "第5文型 consider＋O＋C。中国は「最優先事項ではない」という否定的評価。モバイル重視・ローカライゼーション問題が理由。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 3, "word": "integrating", "meaning": "統合する・一体化する", "exp": "玩具・ゲーム・アミューズメントを「統合」した多角化企業という描写。selling（売却）は逆。", "pattern": null}, {"correct": "B", "blank": 4, "word": "a clear path", "meaning": "明確な道筋・ルート", "exp": "第4文型 give＋O1(investors)＋O2(a clear path)。「投資家に成長への明確な道筋を示す」という構造。", "pattern": "<strong>🔑 第4文型（SVOO）パターンノート</strong>\ngive / offer / show / send / teach / grant / award + O1(人) + O2(物・情報)<br>\n例：<code>The report gave investors a clear picture.</code>（第4文型）<br>\n⚠️ explain / describe / introduce は第4文型不可！<br>\n例：<code>He explained investors the plan.</code> ❌ → <code>He explained the plan to investors.</code> ✅"}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「down cycle progressing faster than expected」が格下げの直接理由。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「proven the franchise valuable beyond gaming」「IP population expanding」が根拠。映画による長期的なIP拡大効果。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「toy, game, and amusement as an integrated IP portfolio」が根拠。統合型IPポートフォリオが投資価値の核心。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.09</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>💴 TOEIC Part 6 練習問題 No.09</h1>
+<p class="subtitle">テーマ：日銀政策・為替介入・インフレ動向　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/CWSOtd_buuc" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>BOJ Policy & Yen Weakness — Market Analyst Panel Discussion</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>市場アナリストたちが円安の進行、日銀の利上げ可能性、政府介入のタイミングについて議論しています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">Currency analysts recently discussed the persistent weakness of the Japanese yen, which has raised concerns about <span class="blank" id="bl-0">1</span> overshooting beyond the central bank's targets. Tokyo CPI data has made the case for an additional interest rate <span class="blank" id="bl-1">2</span> more compelling. Analysts <span class="svoc">consider the Fed's rate policy the main <span class="blank" id="bl-2">3</span></span> behind dollar strength — a force Japan cannot directly counteract. The BOJ <span class="svoo">showed policymakers a clear picture</span> of inflation expectations in the Tankan survey, which <span class="svoc">rendered the case for a rate hike <span class="blank" id="bl-3">4</span></span>. One analyst <span class="svoo">gave investors a caution</span> that carry trades target not only rate differentials but also capital gains, meaning speculative pressure could continue even after the BOJ acts. The government remains on <span class="blank" id="bl-4">5</span>, watching the pace of yen decline before deciding on currency intervention.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>通貨アナリストたちは最近、日本円の持続的な弱さについて議論した。東京CPI（消費者物価指数）は追加利上げの根拠をより<span class="t-svoc">compelling（compelling→compelling）</span>なものにしている。アナリストたちは<span class="t-svoc">米連邦準備制度の金利政策を、ドル高の背後にある主な<span class="blank" style="font-size:13px">3</span>だと考えている（第5文型 SVOC：consider＋O＋C）</span>——日本が直接対抗できない力だ。日銀は<span class="t-svoo">政策立案者たちに短観調査でインフレ期待の明確な全体像を示した（第4文型 SVOO：show＋O1＋O2）</span>。それにより<span class="t-svoc">利上げの根拠がより<span class="blank" style="font-size:13px">4</span>なものになった（第5文型 SVOC：render＋O＋C）</span>。あるアナリストは<span class="t-svoo">投資家たちに注意を与えた（第4文型 SVOO：give＋O1＋O2）</span>：キャリートレードは金利差だけでなく資本利得も狙うため、日銀が行動した後も投機的圧力は続く可能性があると。政府は円安のペースを見守りながら為替<span class="blank" style="font-size:13px">1</span>の行き過ぎに懸念を持ちつつも、通貨介入を決定する前に様子見の<span class="blank" style="font-size:13px">5</span>を維持している。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>yen depreciation</b>：円安</div><div class="vocab-item"><b>intervention</b>：（為替）介入</div><div class="vocab-item"><b>inflation overshooting</b>：インフレの行き過ぎ</div><div class="vocab-item"><b>rate hike</b>：利上げ</div><div class="vocab-item"><b>carry trade</b>：キャリートレード</div><div class="vocab-item"><b>repatriation</b>：資金の本国回帰</div><div class="vocab-item"><b>capex</b>：設備投資（資本的支出）</div><div class="vocab-item"><b>speculative pressure</b>：投機的圧力</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...raised concerns about _______ overshooting beyond the central bank's targets.</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. growth</button><button class="opt" onclick="pick(0,'B')">B. employment</button><button class="opt" onclick="pick(0,'C')">C. inflation</button><button class="opt" onclick="pick(0,'D')">D. exports</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">Tokyo CPI data has made the case for an additional interest rate _______ more compelling.</div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. cut</button><button class="opt" onclick="pick(1,'B')">B. freeze</button><button class="opt" onclick="pick(1,'C')">C. hike</button><button class="opt" onclick="pick(1,'D')">D. review</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">Analysts <u>consider</u> the Fed's rate policy the main _______ behind dollar strength.<br><small style="color:#888780">※ consider + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. obstacle</button><button class="opt" onclick="pick(2,'B')">B. driver</button><button class="opt" onclick="pick(2,'C')">C. victim</button><button class="opt" onclick="pick(2,'D')">D. result</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">...which <u>rendered</u> the case for a rate hike _______.<br><small style="color:#888780">※ render + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. weaker</button><button class="opt" onclick="pick(3,'B')">B. irrelevant</button><button class="opt" onclick="pick(3,'C')">C. stronger</button><button class="opt" onclick="pick(3,'D')">D. unclear</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bg">文型 SVOO</span></div>
+  <div class="q-stem">The government remains on _______, watching the pace of yen decline.<br><small style="color:#888780">※ 文脈に合う語句を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. standby</button><button class="opt" onclick="pick(4,'B')">B. vacation</button><button class="opt" onclick="pick(4,'C')">C. retreat</button><button class="opt" onclick="pick(4,'D')">D. holiday</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">What do analysts suggest could lead the Bank of Japan to raise interest rates?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. A sharp decline in Japanese stock prices.</button><button class="opt" onclick="pick(5,'B')">B. Persistent yen weakness combined with rising inflation data.</button><button class="opt" onclick="pick(5,'C')">C. A request from the US Federal Reserve to adjust policy.</button><button class="opt" onclick="pick(5,'D')">D. A significant drop in Japan's export volumes.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why have Japanese authorities not intervened in the currency market yet?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. The government lacks the financial reserves needed for intervention.</button><button class="opt" onclick="pick(6,'B')">B. International agreements prohibit Japan from intervening.</button><button class="opt" onclick="pick(6,'C')">C. The pace of decline and the need to time moves carefully against the Fed are key factors.</button><button class="opt" onclick="pick(6,'D')">D. Analysts believe yen weakness is beneficial for all Japanese industries.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">What indicator do analysts highlight as important for the BOJ's next decision?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. Monthly trade balance figures between Japan and the US.</button><button class="opt" onclick="pick(7,'B')">B. Corporate inflation expectations in the Tankan survey.</button><button class="opt" onclick="pick(7,'C')">C. The number of foreign tourists visiting Japan each quarter.</button><button class="opt" onclick="pick(7,'D')">D. Quarterly GDP growth data from China and South Korea.</button></div>
+</div>
+<script>
+const answers=[{"correct": "C", "blank": 0, "word": "inflation", "meaning": "インフレ・物価上昇", "exp": "円安→輸入コスト上昇→インフレ加速という経路。日銀が懸念するのはインフレの行き過ぎ。", "pattern": null}, {"correct": "C", "blank": 1, "word": "hike", "meaning": "（金利の）引き上げ", "exp": "「rate hike（利上げ）」は金融政策の最重要用語。cut（利下げ）は逆。", "pattern": null}, {"correct": "B", "blank": 2, "word": "driver", "meaning": "原動力・主因", "exp": "第5文型 consider＋O＋C。ドル高の「主因（main driver）」として米連邦準備制度の金利政策を評価。obstacle（障害）は不適切。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 3, "word": "stronger", "meaning": "より強固な・より説得力のある", "exp": "第5文型 render＋O＋C。「render（〜の状態にする）」はmakeの書き言葉版。インフレデータが利上げの根拠を「より強固」にした。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "A", "blank": 4, "word": "standby", "meaning": "待機・スタンバイ", "exp": "「remain on standby（待機を維持する）」は為替介入文脈の定番表現。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「weaker yen → inflation overshooting → BOJ considers rate hike」という因果関係が根拠。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「can't fight the Fed」「watching the pace of the move」が根拠。介入タイミングの難しさ。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「corporate inflation expectations — if kept around 2% it's another goal for BOJ's hike」が根拠。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>

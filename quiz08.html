@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 練習問題 No.08</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;max-width:740px;margin:2rem auto;padding:0 1.5rem;color:#2c2c2a;background:#fff;line-height:1.7;font-size:15px}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.5rem}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888780;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e8e7e3}
+.yt-link{display:flex;align-items:center;gap:10px;background:#fff8f8;border:1px solid #fbc8c8;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;text-decoration:none;color:#2c2c2a}
+.yt-link:hover{background:#fff0f0}
+.yt-icon{width:32px;height:32px;background:#E24B4A;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.yt-icon svg{width:16px;height:16px;fill:#fff}
+.yt-text strong{display:block;font-size:14px;font-weight:500;color:#2c2c2a;margin-bottom:2px}
+.yt-text span{font-size:13px;color:#888780}
+.score-bar{display:flex;align-items:center;gap:10px;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:8px;padding:10px 1rem;margin-bottom:1.75rem;position:sticky;top:10px;z-index:10}
+.score-num{font-size:20px;font-weight:500;color:#2c2c2a}
+.score-lbl{font-size:13px;color:#888780}
+.pct{font-size:13px;color:#888780;margin-left:auto}
+.section-head{font-size:13px;font-weight:500;color:#fff;background:#444441;border-radius:6px;padding:5px 12px;display:inline-block;margin-bottom:1rem}
+.overview{background:#f0f4ff;border:1px solid #c5d4f5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:14px;line-height:1.8}
+.overview strong{color:#185FA5}
+.legend{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#5f5e5a}
+.leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.leg-svoo{background:#d4f7d4;border:1px solid #97C459}
+.leg-svoc{background:#fff3cd;border:1px solid #EF9F27}
+.passage{background:#f8f7f4;border:1px solid #d3d1c7;border-radius:8px;padding:1.1rem 1.25rem;font-size:15px;line-height:2.2;margin-bottom:.75rem}
+.svoo{background:#d4f7d4;border-radius:3px;padding:1px 4px;font-weight:500;color:#27500A}
+.svoc{background:#fff3cd;border-radius:3px;padding:1px 4px;font-weight:500;color:#633806}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;background:#fff;border:1px solid #b4b2a9;border-radius:5px;font-size:12px;font-weight:500;color:#5f5e5a;margin:0 3px;vertical-align:middle;transition:.15s}
+.blank.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.blank.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.translation{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;line-height:1.9;color:#5f5e5a}
+.translation-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.t-svoo{color:#3B6D11;font-weight:500}
+.t-svoc{color:#633806;font-weight:500}
+.vocab-box{background:#fff;border:1px solid #e8e7e3;border-radius:8px;padding:.8rem 1rem;margin-bottom:1.25rem}
+.vocab-title{font-size:11px;font-weight:500;color:#888780;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:3px 16px}
+.vocab-item{font-size:13px;color:#2c2c2a;line-height:1.8}
+.vocab-item b{color:#185FA5;font-weight:500}
+.q-block{border:1px solid #e8e7e3;border-radius:8px;padding:1rem 1.25rem;margin-bottom:10px}
+.q-num{font-size:13px;font-weight:500;color:#888780;margin-bottom:6px}
+.q-stem{font-size:14px;color:#2c2c2a;margin-bottom:10px;line-height:1.7;background:#f8f7f4;border-radius:6px;padding:8px 10px;border-left:3px solid #d3d1c7}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:5px;margin-left:6px}
+.bw{background:#E6F1FB;color:#185FA5}
+.bg{background:#EAF3DE;color:#3B6D11}
+.by{background:#FAEEDA;color:#633806}
+.br{background:#EAF3DE;color:#3B6D11}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{padding:8px 10px;text-align:left;background:#f8f7f4;border:1px solid #e8e7e3;border-radius:6px;font-size:13px;color:#2c2c2a;cursor:pointer;line-height:1.5;transition:.12s;width:100%}
+.opt:hover:not(:disabled){background:#fff;border-color:#b4b2a9}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#3B6D11;font-weight:500}
+.opt.ng{background:#FCEBEB;border-color:#F09595;color:#A32D2D}
+.opt.reveal{background:#E6F1FB;border-color:#85B7EB;color:#185FA5}
+.opt:disabled{cursor:default}
+.fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:6px;background:#f0f9f0;border:1px solid #c0dd97;line-height:1.8}
+.fb.ng-fb{background:#fff5f5;border-color:#f09595}
+.fb-ans{font-weight:500;color:#3B6D11}
+.fb-word{color:#185FA5;font-weight:500}
+.pattern-note{margin-top:10px;background:#FAEEDA;border:1px solid #EF9F27;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.8}
+.pattern-note strong{color:#633806;display:block;margin-bottom:4px}
+.pattern-note code{background:#fff;border-radius:3px;padding:1px 5px;font-size:12px;color:#633806;font-family:monospace}
+hr{border:none;border-top:1px solid #e8e7e3;margin:2rem 0}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 問題一覧に戻る</a>
+<h1>🚗 TOEIC Part 6 練習問題 No.08</h1>
+<p class="subtitle">テーマ：経営哲学・キャリア形成・変革へのマインドセット　|　730点レベル　|　全8問</p>
+<a class="yt-link" href="https://youtu.be/yMI8N9dfVtA" target="_blank">
+  <div class="yt-icon"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></div>
+  <div class="yt-text"><strong>元動画を見る（任意）</strong><span>Akio Toyoda — Babson College Commencement Speech</span></div>
+</a>
+<div class="score-bar">
+  <span class="score-lbl">スコア</span>
+  <span class="score-num" id="score">0 / 8</span>
+  <span class="pct" id="pct">0 / 8 問回答済み</span>
+</div>
+<div class="overview"><strong>📌 パッセージ概要</strong>（動画を見なくても解答できます）<br>トヨタ自動車の豊田章男会長がバブソン大学の卒業式スピーチで、起業家精神・変革・価値観について語っています。</div>
+<p class="section-head">📝 Part A　穴埋め問題（問1〜5）</p>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot leg-svoo"></div>第4文型 SVOO（give型）</div>
+  <div class="leg-item"><div class="leg-dot leg-svoc"></div>第5文型 SVOC（make型）</div>
+</div>
+<div class="passage">In a commencement address, the CEO of a global automaker <span class="svoo">offered graduates a simple piece of advice</span>: find work that brings genuine <span class="blank" id="bl-0">1</span>, not just financial success. His education had <span class="svoc">made him <span class="blank" id="bl-1">2</span></span> in entrepreneurship, a mindset he applies even when running a large corporation. He stressed the importance of <span class="blank" id="bl-2">3</span> change rather than resisting it, pointing to his company's transformation from a textile manufacturer to an automaker. Talented people, he warned, can easily <span class="svoc">find themselves <span class="blank" id="bl-3">4</span></span> — locked into comfortable but unfulfilling careers due to financial obligations. He urged graduates to <span class="blank" id="bl-4">5</span> learning new skills regardless of age, and he <span class="svoo">gave his engineers a masterclass in driving</span> by training professionally at the age of 52.</div>
+<div class="translation"><div class="translation-title">🇯🇵 日本語訳</div>卒業式のスピーチで、あるグローバル自動車メーカーのCEOは<span class="t-svoo">卒業生たちにシンプルなアドバイスを贈った（第4文型 SVOO：offer＋O1＋O2）</span>：金銭的な成功だけでなく、本当の<span class="blank" style="font-size:13px">1</span>をもたらす仕事を見つけよ、と。彼の教育は<span class="t-svoc">彼を起業家精神において<span class="blank" style="font-size:13px">2</span>にさせた（第5文型 SVOC：make＋O＋C）</span>。彼は変化から逃げるのではなく<span class="blank" style="font-size:13px">3</span>することの重要性を強調した。才能ある人でも、金融的な義務のせいで快適だが充実感のないキャリアに<span class="t-svoc">自分たちが<span class="blank" style="font-size:13px">4</span>の状態にあると気づくことがある（第5文型 SVOC：find＋O＋C）</span>。年齢に関係なく新しいスキルを<span class="blank" style="font-size:13px">5</span>ことをやめないよう促し、自身も52歳でプロレベルの運転訓練に取り組み、<span class="t-svoo">エンジニアたちに走りについての実地授業を提供した（第4文型 SVOO：give＋O1＋O2）</span>。</div>
+<div class="vocab-box">
+  <div class="vocab-title">📖 語注 Vocabulary</div>
+  <div class="vocab-grid"><div class="vocab-item"><b>commencement</b>：卒業式</div><div class="vocab-item"><b>entrepreneurship</b>：起業家精神</div><div class="vocab-item"><b>instilled</b>：植え付けられた</div><div class="vocab-item"><b>golden handcuffs</b>：ゴールデン・ハンドカフス（高収入だが不本意な拘束）</div><div class="vocab-item"><b>guiding light</b>：指針・羅針盤</div><div class="vocab-item"><b>embrace</b>：受け入れる・取り込む</div><div class="vocab-item"><b>humility</b>：謙虚さ</div><div class="vocab-item"><b>integrity</b>：誠実さ・高潔さ</div></div>
+</div>
+<div class="q-block" id="qb0">
+  <div class="q-num">問 1 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">...find work that brings genuine _______, not just financial success.</div>
+  <div class="opts"><button class="opt" onclick="pick(0,'A')">A. wealth</button><button class="opt" onclick="pick(0,'B')">B. fame</button><button class="opt" onclick="pick(0,'C')">C. joy</button><button class="opt" onclick="pick(0,'D')">D. power</button></div>
+</div><div class="q-block" id="qb1">
+  <div class="q-num">問 2 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">His education had <u>made</u> him _______ in entrepreneurship.<br><small style="color:#888780">※ make + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(1,'A')">A. uninterested</button><button class="opt" onclick="pick(1,'B')">B. well-grounded</button><button class="opt" onclick="pick(1,'C')">C. confused</button><button class="opt" onclick="pick(1,'D')">D. overconfident</button></div>
+</div><div class="q-block" id="qb2">
+  <div class="q-num">問 3 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">He stressed the importance of _______ change rather than resisting it.</div>
+  <div class="opts"><button class="opt" onclick="pick(2,'A')">A. avoiding</button><button class="opt" onclick="pick(2,'B')">B. delaying</button><button class="opt" onclick="pick(2,'C')">C. embracing</button><button class="opt" onclick="pick(2,'D')">D. reporting</button></div>
+</div><div class="q-block" id="qb3">
+  <div class="q-num">問 4 <span class="badge by">文型 SVOC</span></div>
+  <div class="q-stem">Talented people can easily <u>find</u> themselves _______.<br><small style="color:#888780">※ find + O + C（第5文型）の補語(C)を選ぶ</small></div>
+  <div class="opts"><button class="opt" onclick="pick(3,'A')">A. free</button><button class="opt" onclick="pick(3,'B')">B. inspired</button><button class="opt" onclick="pick(3,'C')">C. trapped</button><button class="opt" onclick="pick(3,'D')">D. promoted</button></div>
+</div><div class="q-block" id="qb4">
+  <div class="q-num">問 5 <span class="badge bw">語彙</span></div>
+  <div class="q-stem">He urged graduates to _______ learning new skills regardless of age.</div>
+  <div class="opts"><button class="opt" onclick="pick(4,'A')">A. avoid</button><button class="opt" onclick="pick(4,'B')">B. never stop</button><button class="opt" onclick="pick(4,'C')">C. limit</button><button class="opt" onclick="pick(4,'D')">D. delegate</button></div>
+</div>
+<hr>
+<p class="section-head">📋 Part B　要約問題（問6〜8）</p>
+<div class="q-block" id="qb5">
+  <div class="q-num">問 6 <span class="badge br">要約</span></div>
+  <div class="q-stem">What lesson did the speaker learn from his company's history of transformation?</div>
+  <div class="opts"><button class="opt" onclick="pick(5,'A')">A. Companies should focus on one industry to maintain stability.</button><button class="opt" onclick="pick(5,'B')">B. Radical reinvention from one industry to another is possible and necessary.</button><button class="opt" onclick="pick(5,'C')">C. Family businesses should always prioritize tradition over innovation.</button><button class="opt" onclick="pick(5,'D')">D. Shareholders should have full control over major strategic decisions.</button></div>
+</div><div class="q-block" id="qb6">
+  <div class="q-num">問 7 <span class="badge br">要約</span></div>
+  <div class="q-stem">Why did the CEO take up professional driving training at age 52?</div>
+  <div class="opts"><button class="opt" onclick="pick(6,'A')">A. He wanted to compete in professional racing as a hobby.</button><button class="opt" onclick="pick(6,'B')">B. He needed to communicate how cars should drive to engineers effectively.</button><button class="opt" onclick="pick(6,'C')">C. Company regulations required all executives to obtain a racing license.</button><button class="opt" onclick="pick(6,'D')">D. He was preparing to launch a new line of racing vehicles.</button></div>
+</div><div class="q-block" id="qb7">
+  <div class="q-num">問 8 <span class="badge br">要約</span></div>
+  <div class="q-stem">What does the speaker suggest is the greatest risk for talented and successful people?</div>
+  <div class="opts"><button class="opt" onclick="pick(7,'A')">A. Taking on too many risky investments early in their career.</button><button class="opt" onclick="pick(7,'B')">B. Spending too much time on education rather than practical experience.</button><button class="opt" onclick="pick(7,'C')">C. Ending up in a comfortable but unfulfilling career due to financial obligations.</button><button class="opt" onclick="pick(7,'D')">D. Failing to build a strong professional network in their field.</button></div>
+</div>
+<script>
+const answers=[{"correct": "C", "blank": 0, "word": "joy", "meaning": "喜び・楽しさ", "exp": "「find your own donut（自分のドーナツを見つけよ）＝喜びを見つけよ」というメッセージが根拠。", "pattern": null}, {"correct": "B", "blank": 1, "word": "well-grounded", "meaning": "しっかりした基盤を持つ", "exp": "第5文型 make＋O＋C。教育が彼を起業家精神において「しっかりした基盤を持つ」状態にした。uninterested（無関心）は逆。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "C", "blank": 2, "word": "embracing", "meaning": "受け入れる・積極的に取り込む", "exp": "「embrace change rather than run from it（変化を受け入れよ）」は原文の核心表現。avoiding（避ける）は逆。", "pattern": null}, {"correct": "C", "blank": 3, "word": "trapped", "meaning": "囚われた・捕まった", "exp": "第5文型 find＋O＋C。「golden handcuffs（ゴールデン・ハンドカフス）」の状態＝「囚われた」状態。free（自由な）は逆。", "pattern": "<strong>🔑 第5文型（SVOC）パターンノート</strong>\nfind / consider / think / make / keep / leave / show / render + O + C(形容詞・名詞)<br>\n例：<code>The data showed the ratio higher.</code>（第5文型）<br>\n⚠️ discuss / mention / say は第5文型不可！<br>\n例：<code>They discussed the plan important.</code> ❌"}, {"correct": "B", "blank": 4, "word": "never stop", "meaning": "〜をやめない", "exp": "「Never give up being a student（学生であることをやめるな）」という原文の言い換え。avoid（避ける）は逆。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "織物機械メーカーから自動車メーカーへの転換を例に「劇的な変革を恐れるな」と訴えています。", "pattern": null}, {"correct": "B", "blank": null, "word": null, "meaning": null, "exp": "「communicate how I think our car should drive with our engineers」が根拠。エンジニアとの対話のため。", "pattern": null}, {"correct": "C", "blank": null, "word": null, "meaning": null, "exp": "「golden handcuffs with a mortgage and three kids」＝快適だが充実感のないキャリアの罠。", "pattern": null}];
+let score=0,answered={};
+function pick(idx,chosen){
+  if(answered[idx]!==undefined)return;
+  answered[idx]=true;
+  const a=answers[idx];
+  const isOk=chosen===a.correct;
+  if(isOk)score++;
+  const block=document.getElementById("qb"+idx);
+  block.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    const letter=String.fromCharCode(65+i);
+    if(letter===a.correct)b.className="opt "+(letter===chosen?"ok":"reveal");
+    else if(letter===chosen)b.className="opt ng";
+  });
+  if(a.blank!==null){const bl=document.getElementById("bl-"+a.blank);if(bl)bl.className="blank "+(isOk?"ok":"ng");}
+  const fb=document.createElement("div");
+  fb.className="fb"+(isOk?"":" ng-fb");
+  const wordPart=a.word?"<span class='fb-word'>"+a.word+"</span>（"+a.meaning+"）　":"";
+  fb.innerHTML=(isOk?"✅":"❌")+" <span class='fb-ans'>正解：("+a.correct+")</span>　"+wordPart+a.exp;
+  block.appendChild(fb);
+  if(a.pattern){const pn=document.createElement("div");pn.className="pattern-note";pn.innerHTML=a.pattern;block.appendChild(pn);}
+  const total=answers.length,done=Object.keys(answered).length;
+  document.getElementById("score").textContent=score+" / "+total;
+  document.getElementById("pct").textContent=done===total?"完了！　正答率 "+Math.round(score/total*100)+"%":done+"/"+total+" 問回答済み";
+}
+</script>
+</body>
+</html>
