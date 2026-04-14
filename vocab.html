@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ビジネス英語 重要単語30選</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f8f7f4;min-height:100vh;color:#2c2c2a;font-size:15px}
+.hero{background:#fff;border-bottom:1px solid #e8e7e3;padding:2rem 1.5rem 1.5rem;text-align:center}
+.hero h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.hero p{font-size:13px;color:#888780;margin-bottom:1rem}
+.stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.stat{font-size:12px;color:#888780}
+.stat strong{color:#2c2c2a;font-size:14px;display:block;text-align:center}
+.container{max-width:740px;margin:0 auto;padding:1.5rem}
+a.back{display:inline-block;font-size:13px;color:#185FA5;text-decoration:none;margin-bottom:1.25rem}
+
+/* フィルター */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.filter-btn{font-size:12px;padding:5px 12px;border:0.5px solid var(--col,#e8e7e3);border-radius:20px;background:var(--bg,#fff);color:var(--tc,#5f5e5a);cursor:pointer;transition:.12s}
+.filter-btn.active{background:var(--act-bg,#2c2c2a);color:#fff;border-color:var(--act-bg,#2c2c2a)}
+
+/* 進捗 */
+.progress-bar{background:#e8e7e3;border-radius:4px;height:6px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{background:#2c2c2a;height:100%;border-radius:4px;transition:.3s;width:0%}
+.progress-label{font-size:12px;color:#888780;margin-bottom:6px}
+
+/* セクションラベル */
+.section-label{font-size:11px;font-weight:500;letter-spacing:.08em;color:#888780;text-transform:uppercase;margin:1.25rem 0 .6rem}
+
+/* カード */
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;border:1px solid #e8e7e3;border-radius:10px;padding:1rem 1.25rem;cursor:pointer;transition:.15s;user-select:none}
+.card:hover{border-color:#b4b2a9}
+.card.memorized{background:#f0f9f0;border-color:#97C459}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card-word{font-size:17px;font-weight:500;color:#2c2c2a;flex:1}
+.card-tag{font-size:11px;padding:2px 8px;border-radius:4px;flex-shrink:0;margin-top:3px}
+.card-meaning{font-size:14px;color:#185FA5;font-weight:500;margin-top:4px}
+.card-body{margin-top:10px;padding-top:10px;border-top:1px solid #e8e7e3;display:none}
+.card.open .card-body{display:block}
+.card-example{font-size:13px;color:#5f5e5a;line-height:1.7;margin-bottom:6px;padding:8px 10px;background:#f8f7f4;border-radius:6px;border-left:3px solid #d3d1c7}
+.card-example-ja{font-size:12px;color:#888780;line-height:1.7;margin-top:4px}
+.card-source{font-size:11px;color:#b4b2a9;margin-top:6px}
+.check-btn{display:flex;align-items:center;gap:6px;font-size:12px;padding:5px 12px;border:0.5px solid #e8e7e3;border-radius:6px;background:#f8f7f4;color:#5f5e5a;cursor:pointer;margin-top:8px;transition:.12s}
+.check-btn:hover{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.card.memorized .check-btn{background:#EAF3DE;border-color:#97C459;color:#3B6D11}
+.check-icon{font-size:14px}
+
+/* タグ色 */
+.tag-energy{background:#E1F5EE;color:#0F6E56}
+.tag-finance{background:#E6F1FB;color:#185FA5}
+.tag-security{background:#FCEBEB;color:#A32D2D}
+.tag-business{background:#EEEDFE;color:#534AB7}
+.tag-economy{background:#FAEEDA;color:#633806}
+
+footer{text-align:center;padding:2rem 1rem;font-size:12px;color:#b4b2a9}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>📖 ビジネス英語 重要単語30選</h1>
+  <p>全9本のインタビュー・スピーチから厳選</p>
+  <div class="stats">
+    <div class="stat"><strong id="total-count">30</strong>総単語数</div>
+    <div class="stat"><strong id="memo-count">0</strong>覚えた！</div>
+    <div class="stat"><strong id="remain-count">30</strong>残り</div>
+  </div>
+</div>
+
+<div class="container">
+  <a class="back" href="index.html">← 問題一覧に戻る</a>
+
+  <div class="progress-label" id="prog-label">0 / 30 語覚えた</div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filter('all')">すべて</button>
+    <button class="filter-btn" style="--col:#9FE1CB;--act-bg:#0F6E56" onclick="filter('energy')">🌱 エネルギー・環境</button>
+    <button class="filter-btn" style="--col:#B5D4F4;--act-bg:#185FA5" onclick="filter('finance')">💹 金融・投資</button>
+    <button class="filter-btn" style="--col:#F7C1C1;--act-bg:#A32D2D" onclick="filter('security')">🛡️ 安全保障・外交</button>
+    <button class="filter-btn" style="--col:#CECBF6;--act-bg:#534AB7" onclick="filter('business')">🏢 ビジネス戦略</button>
+    <button class="filter-btn" style="--col:#FAC775;--act-bg:#633806" onclick="filter('economy')">📊 経済・マクロ</button>
+  </div>
+
+  <div class="cards" id="cards-container">
+
+  <!-- ===== エネルギー・環境 ===== -->
+  <div class="section-label" data-section="energy">🌱 エネルギー・環境（No.01 三井物産）</div>
+
+  <div class="card" data-cat="energy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">transition fuel</div>
+        <div class="card-meaning">移行期燃料</div>
+      </div>
+      <span class="card-tag tag-energy">エネルギー</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">LNG is a very important <strong>transition fuel</strong> for the entire globe to move to a lower carbon intensity state.</div>
+      <div class="card-example-ja">LNGは、世界全体がより低い炭素集約度の状態に移行するための非常に重要な移行期燃料だ。</div>
+      <div class="card-source">📹 No.01 三井物産 エネルギートランジション</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="energy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">carbon intensity</div>
+        <div class="card-meaning">炭素集約度</div>
+      </div>
+      <span class="card-tag tag-energy">エネルギー</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">All these projects are going to shape the future of our portfolio transitioning to a <strong>low carbon intensity</strong> era.</div>
+      <div class="card-example-ja">これらのプロジェクトはすべて、低炭素集約度の時代への移行という我々のポートフォリオの未来を形作るだろう。</div>
+      <div class="card-source">📹 No.01 三井物産 エネルギートランジション</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="energy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">inclusion</div>
+        <div class="card-meaning">インクルージョン・包摂</div>
+      </div>
+      <span class="card-tag tag-energy">エネルギー</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Diversity is a must, but <strong>inclusion</strong> is the most important step.</div>
+      <div class="card-example-ja">多様性は必須だが、インクルージョンこそが最も重要なステップだ。</div>
+      <div class="card-source">📹 No.01 三井物産 エネルギートランジション</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <!-- ===== 安全保障・外交 ===== -->
+  <div class="section-label" data-section="security">🛡️ 安全保障・外交（No.02 河野太郎 / No.06 防衛大臣）</div>
+
+  <div class="card" data-cat="security" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">rule of law</div>
+        <div class="card-meaning">法の支配</div>
+      </div>
+      <span class="card-tag tag-security">安全保障</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">America is great because it protects freedom, cherishes the <strong>rule of law</strong>, and embodies democracy.</div>
+      <div class="card-example-ja">アメリカが偉大なのは、自由を守り、法の支配を大切にし、民主主義を体現しているからだ。</div>
+      <div class="card-source">📹 No.02 河野太郎 ジョージタウン大学スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="security" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">status quo</div>
+        <div class="card-meaning">現状・現在の状態</div>
+      </div>
+      <span class="card-tag tag-security">安全保障</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">States that do not share these values are attempting to change the <strong>status quo</strong> by force and coercion.</div>
+      <div class="card-example-ja">これらの価値観を共有しない国家が、武力と威圧によって現状を変えようとしている。</div>
+      <div class="card-source">📹 No.02 河野太郎 ジョージタウン大学スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="security" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">coercion</div>
+        <div class="card-meaning">強制・威圧</div>
+      </div>
+      <span class="card-tag tag-security">安全保障</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Some countries have chosen the paths of war whether physical, cyber or trade — doing so by force and <strong>coercion</strong>.</div>
+      <div class="card-example-ja">一部の国々は、物理的・サイバー・貿易上の戦争という道を選び、武力と威圧によってそれを行っている。</div>
+      <div class="card-source">📹 No.02 河野太郎 ジョージタウン大学スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="security" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">unwavering</div>
+        <div class="card-meaning">揺るぎない・確固たる</div>
+      </div>
+      <span class="card-tag tag-security">安全保障</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The Japan-US alliance is <strong>unwavering</strong>. It is very strong.</div>
+      <div class="card-example-ja">日米同盟は揺るぎない。非常に強固だ。</div>
+      <div class="card-source">📹 No.06 防衛大臣 ミュンヘン安全保障会議</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="security" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">inseparable</div>
+        <div class="card-meaning">不可分の・切り離せない</div>
+      </div>
+      <span class="card-tag tag-security">安全保障</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The Indo-Pacific and Euro-Atlantic is <strong>inseparable</strong>.</div>
+      <div class="card-example-ja">インド太平洋とユーロ大西洋は不可分だ。</div>
+      <div class="card-source">📹 No.06 防衛大臣 ミュンヘン安全保障会議</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <!-- ===== 金融・投資 ===== -->
+  <div class="section-label" data-section="finance">💹 金融・投資（No.03 任天堂 / No.05 丸紅 / No.09 日銀）</div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">down cycle</div>
+        <div class="card-meaning">下降局面・ダウンサイクル</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">I downgraded Nintendo because the Nintendo Switch <strong>down cycle</strong> is coming deeper and quicker than expected.</div>
+      <div class="card-example-ja">任天堂のスイッチのダウンサイクルが予想より深く、速く来ているため、任天堂を格下げした。</div>
+      <div class="card-source">📹 No.03 任天堂 アナリストインタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">IP (intellectual property)</div>
+        <div class="card-meaning">知的財産・IP</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The Mario movie can expand the <strong>IP</strong> population of Nintendo and be positive for long-term console game potential.</div>
+      <div class="card-example-ja">マリオ映画は任天堂のIPの人口を拡大し、長期的なコンソールゲームの潜在力にプラスになるだろう。</div>
+      <div class="card-source">📹 No.03 任天堂 アナリストインタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">provision</div>
+        <div class="card-meaning">引当金・準備金</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We set up a certain <strong>provision</strong> in preparation for potential recession — about 30 billion Japanese yen.</div>
+      <div class="card-example-ja">潜在的な景気後退に備えて、約300億円の引当金を積み立てた。</div>
+      <div class="card-source">📹 No.05 丸紅CEO 貿易摩擦インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">cautiously optimistic</div>
+        <div class="card-meaning">慎重ながら楽観的な</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The US-China tariff deal appears to be putting the world into a more positive outlook. I become <strong>cautiously optimistic</strong>.</div>
+      <div class="card-example-ja">米中関税合意は世界をより前向きな見通しに向かわせているようだ。私は慎重ながら楽観的になってきた。</div>
+      <div class="card-source">📹 No.05 丸紅CEO 貿易摩擦インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">rate hike</div>
+        <div class="card-meaning">利上げ・金利引き上げ</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Tokyo CPI suggests inflation is going in the BOJ's direction, opening the gates for another <strong>rate hike</strong> in July.</div>
+      <div class="card-example-ja">東京CPIはインフレが日銀の方向に向かっていることを示しており、7月の追加利上げへの扉を開いている。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">carry trade</div>
+        <div class="card-meaning">キャリートレード</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The <strong>carry trade</strong> targets not only rate differentials but also capital gains, so speculative pressure continues.</div>
+      <div class="card-example-ja">キャリートレードは金利差だけでなく資本利得も狙うため、投機的な圧力が続く。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="finance" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">intervention</div>
+        <div class="card-meaning">（為替）介入</div>
+      </div>
+      <span class="card-tag tag-finance">金融</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Japan can't fight the Fed — they're watching the pace of the move before deciding on currency <strong>intervention</strong>.</div>
+      <div class="card-example-ja">日本は連邦準備制度に逆らえない——為替介入を決定する前に動きのペースを注視している。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <!-- ===== ビジネス戦略 ===== -->
+  <div class="section-label" data-section="business">🏢 ビジネス戦略（No.04 Microsoft / No.07 ASICS / No.08 トヨタ）</div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">reskilling</div>
+        <div class="card-meaning">リスキリング・再教育</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The plan includes a <strong>reskilling</strong> plan for 3 million citizens of Japan, with particular focus on women in tech.</div>
+      <div class="card-example-ja">この計画には日本の300万人市民向けのリスキリング計画が含まれており、テック分野の女性に特に焦点を当てている。</div>
+      <div class="card-source">📹 No.04 Microsoft Japan AI戦略インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">net zero</div>
+        <div class="card-meaning">ネットゼロ・温室効果ガス排出実質ゼロ</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We have made a commitment in our data centers around the world to be <strong>net zero</strong> in the next few years.</div>
+      <div class="card-example-ja">世界中のデータセンターで、今後数年以内にネットゼロを達成するというコミットメントを行った。</div>
+      <div class="card-source">📹 No.04 Microsoft Japan AI戦略インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">generative AI</div>
+        <div class="card-meaning">生成AI</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example"><strong>Generative AI</strong> is supposed to grow our economy by six points in 2025. The possibilities are frankly limitless.</div>
+      <div class="card-example-ja">生成AIは2025年に経済を6ポイント成長させると見込まれている。可能性はまさに無限だ。</div>
+      <div class="card-source">📹 No.04 Microsoft Japan AI戦略インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">wholesaler</div>
+        <div class="card-meaning">卸売業者・ホールセラー</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We decided not to increase our price due to tariffs because we have been working strategically with the <strong>wholesalers</strong>.</div>
+      <div class="card-example-ja">関税を理由に価格を上げないと決めた。卸売業者と戦略的に協力してきたからだ。</div>
+      <div class="card-source">📹 No.07 ASICS グローバル成長戦略</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">DTC (direct-to-consumer)</div>
+        <div class="card-meaning">消費者直販モデル</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We have been investing in <strong>DTC</strong> — running apps and race registration — to understand the consumer more deeply.</div>
+      <div class="card-example-ja">ランニングアプリやレース登録などのDTCに投資し、消費者をより深く理解するようにしてきた。</div>
+      <div class="card-source">📹 No.07 ASICS グローバル成長戦略</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">market capitalization</div>
+        <div class="card-meaning">時価総額</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">For the first time, we hit 3 trillion yen in <strong>market capitalization</strong> following the earnings announcement.</div>
+      <div class="card-example-ja">決算発表後、初めて時価総額3兆円を達成した。</div>
+      <div class="card-source">📹 No.07 ASICS グローバル成長戦略</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">entrepreneurship</div>
+        <div class="card-meaning">起業家精神</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Perhaps the greatest lesson was a sense of <strong>entrepreneurship</strong> instilled in me. Even at Toyota, I think of it as a startup.</div>
+      <div class="card-example-ja">最大の教えは、心に植え付けられた起業家精神だったかもしれない。トヨタでも、スタートアップのように考えている。</div>
+      <div class="card-source">📹 No.08 豊田章男 バブソン大学卒業式スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">golden handcuffs</div>
+        <div class="card-meaning">ゴールデン・ハンドカフス（高収入だが不本意な拘束）</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">It's easy to wake up one day in <strong>golden handcuffs</strong> with a mortgage and three kids to put through college.</div>
+      <div class="card-example-ja">気がついたら、住宅ローンと大学に行かせる子供3人を抱えたゴールデン・ハンドカフスの状態になっているのは簡単だ。</div>
+      <div class="card-source">📹 No.08 豊田章男 バブソン大学卒業式スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="business" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">embrace change</div>
+        <div class="card-meaning">変化を受け入れる・積極的に取り込む</div>
+      </div>
+      <span class="card-tag tag-business">ビジネス</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">My time at Babson taught me to <strong>embrace change</strong> rather than run from it. I urge all of you to do the same.</div>
+      <div class="card-example-ja">バブソンでの時間は、変化から逃げるのではなく受け入れることを教えてくれた。皆さんにも同じことを勧めたい。</div>
+      <div class="card-source">📹 No.08 豊田章男 バブソン大学卒業式スピーチ</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <!-- ===== 経済・マクロ ===== -->
+  <div class="section-label" data-section="economy">📊 経済・マクロ（No.05 丸紅 / No.09 日銀）</div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">tariff</div>
+        <div class="card-meaning">関税</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">When the US decided to impose <strong>tariff</strong> on April 2nd, we analyzed to what extent we may be impacted.</div>
+      <div class="card-example-ja">米国が4月2日に関税を課すと決定したとき、どの程度影響を受けるかを分析した。</div>
+      <div class="card-source">📹 No.05 丸紅CEO 貿易摩擦インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">domestic demand</div>
+        <div class="card-meaning">内需・国内需要</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Our US business is centered around capturing <strong>domestic demand</strong> — agri input, mobility, renewable power.</div>
+      <div class="card-example-ja">我々の米国事業は、農業資材・モビリティ・再生可能エネルギーなどの国内需要の取り込みを中心としている。</div>
+      <div class="card-source">📹 No.05 丸紅CEO 貿易摩擦インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">inflation overshooting</div>
+        <div class="card-meaning">インフレの行き過ぎ・オーバーシュート</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">The weaker yen makes the BOJ's guard up about <strong>inflation overshooting</strong> their targets.</div>
+      <div class="card-example-ja">円安は、日銀がインフレのオーバーシュートに対して警戒を強める要因になっている。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">capex (capital expenditure)</div>
+        <div class="card-meaning">設備投資・資本的支出</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We expect <strong>capex</strong> figures for this fiscal year to be revised up into the double digits — around 12 to 13%.</div>
+      <div class="card-example-ja">今期の設備投資の数値は12〜13%程度と二桁台に上方修正されると見込んでいる。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">virtuous economic cycle</div>
+        <div class="card-meaning">経済の好循環</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">Capex growth will be a big positive sign for the BOJ in terms of the <strong>virtuous economic cycle</strong> it has been pursuing.</div>
+      <div class="card-example-ja">設備投資の成長は、日銀が追求してきた経済の好循環という観点から大きなプラスサインになるだろう。</div>
+      <div class="card-source">📹 No.09 円安・日銀政策 アナリスト討論</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  <div class="card" data-cat="economy" onclick="toggleCard(this)">
+    <div class="card-top">
+      <div>
+        <div class="card-word">long-term value</div>
+        <div class="card-meaning">長期的な価値・長期価値</div>
+      </div>
+      <span class="card-tag tag-economy">経済</span>
+    </div>
+    <div class="card-body">
+      <div class="card-example">We see a good alignment in philosophy of creating <strong>long-term value</strong> with Berkshire Hathaway.</div>
+      <div class="card-example-ja">バークシャー・ハサウェイとは長期的な価値を創造するという哲学において良い一致を見ている。</div>
+      <div class="card-source">📹 No.05 丸紅CEO 貿易摩擦インタビュー</div>
+      <button class="check-btn" onclick="toggleMemo(event,this)"><span class="check-icon">○</span>覚えた！</button>
+    </div>
+  </div>
+
+  </div><!-- end cards -->
+</div>
+
+<footer>TOEIC Part 6 練習問題集　|　makieigo English Coaching</footer>
+
+<script>
+let memorized=new Set();
+const total=document.querySelectorAll('.card').length;
+
+function toggleCard(card){
+  if(event.target.closest('.check-btn'))return;
+  card.classList.toggle('open');
+}
+
+function toggleMemo(e,btn){
+  e.stopPropagation();
+  const card=btn.closest('.card');
+  if(memorized.has(card)){
+    memorized.delete(card);
+    card.classList.remove('memorized');
+    btn.innerHTML='<span class="check-icon">○</span>覚えた！';
+  } else {
+    memorized.add(card);
+    card.classList.add('memorized');
+    btn.innerHTML='<span class="check-icon">✓</span>覚えた！';
+  }
+  updateProgress();
+}
+
+function updateProgress(){
+  const n=memorized.size;
+  document.getElementById('memo-count').textContent=n;
+  document.getElementById('remain-count').textContent=total-n;
+  document.getElementById('prog-fill').style.width=(n/total*100)+'%';
+  document.getElementById('prog-label').textContent=n+' / '+total+' 語覚えた';
+}
+
+function filter(cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+  document.querySelectorAll('[data-section]').forEach(s=>{
+    s.style.display=(cat==='all'||s.dataset.section===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
